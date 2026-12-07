@@ -4,6 +4,10 @@
 
 Sheet music, MIDI and isolated stems for songs, inside your AI app. Ask Claude, ChatGPT, Cursor or any MCP client for a song and [GrooveSheet](https://www.groovesheet.net) finds it in its library of AI transcriptions, says which parts have a readable score, and hands you the song page, a printable PDF and a Guitar Pro file.
 
+[![GrooveSheet MCP server on Glama](https://glama.ai/mcp/servers/groovesheet/groovesheet-mcp/badge)](https://glama.ai/mcp/servers/groovesheet/groovesheet-mcp)
+
+Cline and other agents: see [llms-install.md](llms-install.md).
+
 **Watch the 25-second demo:** [GrooveSheet in Claude](https://pub-31cac56987f04db680b63b72ad1bc75a.r2.dev/site/mcp/groovesheet-in-claude-16x9.mp4)
 
 ## Connect
