@@ -2,7 +2,7 @@
 
 <img src="assets/logo.png" width="72" alt="GrooveSheet logo" align="right">
 
-Sheet music, MIDI and isolated stems for songs, inside your AI app. Ask Claude, ChatGPT, Cursor or any MCP client for a song and [GrooveSheet](https://www.groovesheet.net) finds it in its library of AI transcriptions, says which parts have a readable score, and hands you the song page, a printable PDF and a Guitar Pro file. No sign-in needed.
+Sheet music, MIDI and isolated stems for songs, inside your AI app. Ask Claude, ChatGPT, Cursor or any MCP client for a song and [GrooveSheet](https://www.groovesheet.net) finds it in its library of AI transcriptions, says which parts have a readable score, and hands you the song page, a printable PDF and a Guitar Pro file. It can also edit a score for you (transpose, simplify, jianpu, fingerings, grade check) and give you a practice link. No sign-in needed.
 
 Want the full toolkit, including 17 free music tools that run on your own machine? See [groovesheet-plugins](https://github.com/groovesheet/groovesheet-plugins).
 
@@ -60,6 +60,10 @@ Want to transcribe your own songs too? Use `https://api.groovesheet.net/mcp` ins
 - "Which parts of Easy On Me by Adele have sheet music?"
 - "What Bruno Mars songs are on GrooveSheet?"
 - "Give me the PDF and Guitar Pro file for the piano part of Someone Like You."
+- "Transpose the piano part of Easy On Me to D and give me the link."
+- "Make it easier for a beginner, then tell me what grade it is."
+- "Write it in jianpu."
+- "Make me a practice link at half speed with the right hand only."
 
 ## Free tools (run locally, no account)
 
@@ -82,13 +86,17 @@ Add them with `claude mcp add groovesheet-tools -- uvx --from git+https://github
 | `search_songs` | no | Search the library by song or artist, filter by instrument or format |
 | `get_song` | no | Every part of one song and its notation level: sheet music, MIDI only or audio only |
 | `get_download_links` | no | Song page, PDF and Guitar Pro links for one part |
+| `edit_score` | no | Change a score in plain words: transpose, simplify (beginner, intermediate, keep a range), chord symbols, piano fingerings, jianpu, guitar TAB, arrange for another instrument, extract a part. Every edit is a new version with undo, and comes back as a groovesheet.net link |
+| `check_grade` | no | The syllabus grade of a score (ABRSM style), with the exact things that keep it from the grade below |
+| `get_jianpu` | no | A score in jianpu (numbered notation) |
+| `create_practice_link` | no | A shareable practice page that needs no sign-in: speed control, loop a passage, separate hands, on-screen keyboard with fingers |
 | `get_account` | yes | Your plan and minutes left |
 | `create_upload_link` | yes | A one-time link to upload your own song (drums, piano, guitar, bass, chords, stems or MIDI) |
 | `get_upload_status` | yes | Where an upload stands, with a link to the result |
 | `list_my_jobs` | yes | Your recent transcriptions |
 | `get_job` | yes | One transcription and its result links |
 
-All tools are read-only except `create_upload_link`, which creates the link and nothing else.
+`edit_score`, `check_grade`, `get_jianpu` and `create_practice_link` take a song (`track_id`), a transcription (`job_id`) or an earlier edit (`edit_id`). All tools are read-only except `create_upload_link`, which creates the link, and `edit_score` and `create_practice_link`, which store the edited score as a new version and nothing else.
 
 ## Pricing
 

@@ -25,6 +25,7 @@ npx @groovesheet/sdk --sandbox transcribe any.mp3 --instrument drums --wait --ou
 ## The loop in production
 
 1. Search: `GET /library/tracks?q=<words>` (no token), or `search_songs` over MCP.
+   To change a score: `POST /score-edits` with a source and a plain-words `request`, then `GET /score-edits/{id}` and `/score-edits/{id}/musicxml` (public). Over MCP: `edit_score`, `check_grade`, `get_jianpu`, `create_practice_link`.
 2. Start: `POST /workflow/{workflow_name}` with multipart `file` and
    `Authorization: Bearer <token>`; answers `202` with `workflow_id` and `status_url`.
    Send `Idempotency-Key: <uuid>` so a retry never starts, or charges for, the job twice.
