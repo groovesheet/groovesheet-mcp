@@ -1,0 +1,16 @@
+{
+  "name": "groovesheet",
+  "description": "GrooveSheet, the AI sheet music assistant",
+  "owner": {
+    "name": "GrooveSheet",
+    "email": "support@groovesheet.net",
+    "url": "https://www.groovesheet.net"
+  },
+  "plugins": [
+    {
+      "name": "groovesheet",
+      "source": "./",
+      "description": "GrooveSheet, the AI sheet music assistant: find sheet music for a song, transcribe any recording to drum, piano, guitar or bass notation, chord charts, stems and MIDI, then transpose, simplify or add chords"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "groovesheet",
+  "version": "2.0.0",
+  "description": "GrooveSheet, the AI sheet music assistant: find sheet music for a song, transcribe any recording to drum, piano, guitar or bass notation, chord charts, stems and MIDI, then transpose, simplify or add chords",
+  "author": {
+    "name": "GrooveSheet",
+    "email": "support@groovesheet.net",
+    "url": "https://www.groovesheet.net"
+  },
+  "homepage": "https://www.groovesheet.net/developers",
+  "repository": "https://github.com/groovesheet/groovesheet-plugins",
+  "license": "MIT",
+  "keywords": ["sheet music", "music transcription", "drums", "piano", "guitar tab", "bass", "chords", "midi", "stems", "musicxml", "transpose", "score editor"]
+}

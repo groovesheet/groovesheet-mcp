@@ -1,0 +1,78 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "groovesheet",
+  "version": "2.0.0",
+  "description": "GrooveSheet, the AI sheet music assistant: find sheet music for a song, transcribe any recording to drum, piano, guitar or bass notation, chord charts, stems and MIDI, then transpose, simplify or add chords",
+  "author": {
+    "name": "GrooveSheet",
+    "email": "support@groovesheet.net",
+    "url": "https://www.groovesheet.net"
+  },
+  "homepage": "https://www.groovesheet.net/developers",
+  "repository": "https://github.com/groovesheet/groovesheet-plugins",
+  "license": "MIT",
+  "keywords": [
+    "sheet music",
+    "music transcription",
+    "ai sheet music assistant",
+    "score editor",
+    "drums",
+    "piano",
+    "guitar tab",
+    "bass",
+    "chords",
+    "midi",
+    "stems",
+    "musicxml",
+    "transpose",
+    "jianpu",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "GrooveSheet",
+        "shortDescription": "AI sheet music assistant",
+        "longDescription": "GrooveSheet is an AI sheet music assistant. Ask for anything to do with sheet music and the parts of a song:\n\n- Find sheet music for a song in GrooveSheet's library of AI transcriptions, see which parts (drums, piano, guitar, bass) have a readable score, and get the song page, PDF and Guitar Pro links.\n- Transcribe your own recording or a YouTube, Spotify, TikTok or bilibili link into drum, piano, guitar (with TAB) or bass sheet music, a chord chart of the whole song, isolated stems, or MIDI.\n- Then work on the score in the chat: change the key, make it easier, add chord symbols, write it out as numbered notation (jianpu), pull out one part, or convert it to MIDI or MusicXML.\n\nSearching the library, reading scores and playing the separated parts in the browser are free. Downloads (PDF, Guitar Pro, MusicXML, MIDI, stems) need a free GrooveSheet account. Transcribing your own song starts with a free preview; the full song uses minutes from your GrooveSheet plan, and only you can start it, on groovesheet.net. Nothing is sold in the chat.\n\nAI transcription can contain wrong notes or rhythms. Listen to the result and check it before you rely on it.",
+        "developerName": "Kelin Studio",
+        "category": "Creativity",
+        "capabilities": [
+          "Sheet music library search",
+          "Audio and video transcription",
+          "Stem separation and MIDI",
+          "Transposing, simplifying and chords"
+        ],
+        "websiteURL": "https://www.groovesheet.net",
+        "supportURL": "https://www.groovesheet.net/help",
+        "privacyPolicyURL": "https://www.groovesheet.net/privacy-policy",
+        "termsOfServiceURL": "https://www.groovesheet.net/terms",
+        "defaultPrompt": [
+          "Find drum sheet music for Dynamite by BTS.",
+          "Turn this song into piano sheet music I can print.",
+          "Split this song into drums, bass, vocals and the rest."
+        ],
+        "brandColor": "#012FA7",
+        "brandColorDark": "#3D6BFF",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo.png",
+        "screenshots": [
+          "./assets/screenshot-score.png"
+        ]
+      }
+    },
+    "net.groovesheet": {
+      "mcp": {
+        "account": "https://api.groovesheet.net/mcp",
+        "public": "https://api.groovesheet.net/mcp/public",
+        "docs": "https://www.groovesheet.net/developers/docs"
+      },
+      "rest": {
+        "openapi": "https://api.groovesheet.net/openapi.json",
+        "sdk": "@groovesheet/sdk"
+      },
+      "llms": "https://www.groovesheet.net/llms.txt"
+    }
+  }
+}

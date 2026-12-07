@@ -1,0 +1,14 @@
+{
+  "name": "groovesheet",
+  "version": "2.0.0",
+  "description": "GrooveSheet, the AI sheet music assistant: find sheet music for a song, transcribe any recording to drum, piano, guitar or bass notation, chord charts, stems and MIDI, then transpose, simplify or add chords",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "groovesheet": {
+      "httpUrl": "https://api.groovesheet.net/mcp",
+      "oauth": {
+        "enabled": true
+      }
+    }
+  }
+}
