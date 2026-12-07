@@ -91,7 +91,7 @@ Add them with `claude mcp add groovesheet-tools -- uvx --from git+https://github
 | `get_jianpu` | no | A score in jianpu (numbered notation) |
 | `create_practice_link` | no | A shareable practice page that needs no sign-in: speed control, loop a passage, separate hands, on-screen keyboard with fingers |
 | `get_account` | yes | Your plan and minutes left |
-| `create_upload_link` | yes | A one-time link to upload your own song (drums, piano, guitar, bass, chords, stems or MIDI) |
+| `create_upload_link` | yes | A one-time link to upload your own song (drums, piano, guitar, bass, chords, stems or MIDI), a melody (a solo line, or the sung line of a song), a PDF or photo of printed sheet music, or a MIDI, MusicXML or ABC file |
 | `get_upload_status` | yes | Where an upload stands, with a link to the result |
 | `list_my_jobs` | yes | Your recent transcriptions |
 | `get_job` | yes | One transcription and its result links |
