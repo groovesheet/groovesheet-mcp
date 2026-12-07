@@ -108,7 +108,7 @@ That JSON also works in `.cursor/mcp.json` and Claude Desktop. It needs [uv](htt
 | `search_songs` | no | Search the library by song or artist, filter by instrument or format |
 | `get_song` | no | Every part of one song and its notation level: sheet music, MIDI only or audio only |
 | `get_download_links` | no | Song page, PDF and Guitar Pro links for one part |
-| `create_upload_link` | yes | A one-time link to upload a song or paste a video link (drums, piano, guitar, bass, chords, stems or MIDI) |
+| `create_upload_link` | yes | A one-time link to upload a song or paste a video link (drums, piano, guitar, bass, chords, stems, MIDI, a melody), a PDF or photo of printed sheet music, or a MIDI, MusicXML or ABC file |
 | `get_upload_status` | yes | Where an upload stands, with a link to the result |
 | `list_my_jobs` | yes | Your recent transcriptions |
 | `get_job` | yes | One transcription and its result links |

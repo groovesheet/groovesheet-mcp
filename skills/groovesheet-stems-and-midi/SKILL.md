@@ -6,7 +6,7 @@ description: Split a song into stems (vocals, drums, bass, piano, guitar, the re
 # Stems and MIDI
 
 - **Song already in the library:** `search_songs` with `format` `stems` or `midi`, then `get_song` and `get_download_links`. Every separated part plays on the song page; downloads need a free account.
-- **Their own recording:** `create_upload_link` with `task` `stems` (every part as audio), `drums_midi` or `piano_midi` (MIDI only), or `drums`, `piano`, `guitar`, `bass` (sheet music plus MIDI). Then follow skill `groovesheet-transcribe`.
+- **Their own recording:** `create_upload_link` with `task` `stems` (every part as audio), `drums_midi` or `piano_midi` (MIDI only), or `drums`, `piano`, `guitar`, `bass` (sheet music plus MIDI), or `melody` and `vocal_melody` (one line of notation plus MIDI). A PDF or photo of printed sheet music goes through `read_sheet_music`, a MIDI, MusicXML or ABC file through `import_score`. Then follow skill `groovesheet-transcribe`.
 
 What to tell them:
 

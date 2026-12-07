@@ -10,7 +10,7 @@
     {
       "name": "groovesheet",
       "source": "./",
-      "description": "GrooveSheet, the AI sheet music assistant: find sheet music for a song, transcribe any recording to drum, piano, guitar or bass notation, chord charts, stems and MIDI, then transpose, simplify or add chords"
+      "description": "GrooveSheet, the AI sheet music assistant: find sheet music for a song, transcribe any recording to drum, piano, guitar, bass or melody notation, read printed sheet music from a PDF or photo, import MIDI and MusicXML, then transpose, simplify or add chords"
     }
   ]
 }
