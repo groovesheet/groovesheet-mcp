@@ -1,0 +1,11 @@
+{
+  "name": "groovesheet",
+  "version": "1.1.0",
+  "description": "Sheet music, MIDI and isolated stems for songs: search GrooveSheet's library of AI transcriptions and get the score, PDF and Guitar Pro file. No sign-in.",
+  "mcpServers": {
+    "groovesheet": {
+      "httpUrl": "https://api.groovesheet.net/mcp/public"
+    }
+  },
+  "contextFileName": "skills/groovesheet/SKILL.md"
+}

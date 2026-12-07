@@ -19,9 +19,10 @@ https://api.groovesheet.net/mcp/public
 | Claude | Settings → Connectors → **Add custom connector**, paste the address |
 | ChatGPT | Settings → Apps → Advanced → **Developer mode**, create an app with the address, **No authentication** |
 | Claude Code | `claude mcp add --transport http groovesheet https://api.groovesheet.net/mcp/public` |
-| Cursor | Add the server from `.mcp.json` in this repo |
+| Cursor | [Add to Cursor](https://cursor.com/install-mcp?name=groovesheet&config=eyJ1cmwiOiJodHRwczovL2FwaS5ncm9vdmVzaGVldC5uZXQvbWNwL3B1YmxpYyJ9), or the server from `.mcp.json` in this repo |
+| Gemini CLI | `gemini extensions install https://github.com/groovesheet/groovesheet-mcp` |
 | Any Agent Plugins client | This repo is an [Agent Plugins](https://agent-plugins.org) package: `plugin.json` + `mcp.json` + `skills/` |
-| VS Code | `.vscode/mcp.json`: `{"servers":{"groovesheet":{"type":"http","url":"https://api.groovesheet.net/mcp/public"}}}` |
+| VS Code | [Install in VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=groovesheet&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//api.groovesheet.net/mcp/public%22%7D), or `.vscode/mcp.json`: `{"servers":{"groovesheet":{"type":"http","url":"https://api.groovesheet.net/mcp/public"}}}` |
 
 Want to transcribe your own songs too? Use `https://api.groovesheet.net/mcp` instead: it signs in to your GrooveSheet account (OAuth 2.1) and adds upload links, your jobs and your account. No tool ever spends minutes or buys anything.
 
