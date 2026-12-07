@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "groovesheet",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Find sheet music, MIDI and isolated stems for songs in GrooveSheet's library of AI transcriptions.",
   "author": {
     "name": "Kelin Studio",

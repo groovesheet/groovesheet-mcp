@@ -1,7 +1,7 @@
 {
   "name": "groovesheet",
   "displayName": "GrooveSheet",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Sheet music, MIDI and isolated stems for songs: search GrooveSheet's library of AI transcriptions and get the score, PDF and Guitar Pro file. No sign-in.",
   "author": {
     "name": "Kelin Studio",
