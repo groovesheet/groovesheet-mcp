@@ -2,7 +2,19 @@
 
 <img src="assets/logo.png" width="72" alt="GrooveSheet logo" align="right">
 
-GrooveSheet is an AI sheet music assistant for ChatGPT, Claude, Claude Code, Codex, Gemini CLI, Cursor, VS Code and Cline. Ask for anything to do with the notes in a song: find the sheet music, transcribe a recording or a YouTube link into drum, piano, guitar TAB or bass notation, get the chords, split the song into stems, turn audio into MIDI, then transpose it, make it easier, add chord symbols or write it as jianpu.
+GrooveSheet is an AI sheet music assistant for ChatGPT, Claude, Claude Code, Codex, Gemini CLI, Cursor, VS Code and Cline. Ask for anything to do with the notes in a song: find the sheet music, transcribe a recording or a YouTube link into drum, piano, guitar TAB or bass notation, get the chords, split the song into stems, turn audio into MIDI, then transpose it, make it easier, add chord symbols or write it as jianpu. This repo also holds 17 free music tools that run on your own machine with no account: tuner, scales, chords, guitar shapes, tempo, key and BPM estimates, click tracks and more.
+
+[![Install in Cursor](https://img.shields.io/badge/Cursor-Install_server-000000?style=for-the-badge&logo=cursor&logoColor=white)](https://cursor.com/install-mcp?name=groovesheet&config=eyJ1cmwiOiJodHRwczovL2FwaS5ncm9vdmVzaGVldC5uZXQvbWNwIn0=)
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_server-0098FF?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=groovesheet&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//api.groovesheet.net/mcp%22%7D)
+[![Add to Claude](https://img.shields.io/badge/Claude-Add_connector-D97757?style=for-the-badge&logo=anthropic&logoColor=white)](docs/claude.md)
+[![Use in ChatGPT](https://img.shields.io/badge/ChatGPT-Setup_steps-10A37F?style=for-the-badge&logo=openai&logoColor=white)](docs/chatgpt.md)
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/groovesheet/groovesheet-plugins)](https://github.com/groovesheet/groovesheet-plugins/releases)
+[![CI](https://github.com/groovesheet/groovesheet-plugins/actions/workflows/ci.yml/badge.svg)](https://github.com/groovesheet/groovesheet-plugins/actions/workflows/ci.yml)
+[![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-net.groovesheet%2Fmcp-informational)](https://registry.modelcontextprotocol.io/v0/servers?search=net.groovesheet/mcp)
+
+![GrooveSheet finding drum sheet music inside Claude](assets/demo.gif)
 
 It works on a real library: hundreds of popular songs are already transcribed on [groovesheet.net](https://www.groovesheet.net), so many requests are answered in seconds, for free, before anything needs uploading.
 
@@ -16,51 +28,80 @@ It works on a real library: hundreds of popular songs are already transcribed on
 | Claude | Settings > Connectors > Add custom connector, paste `https://api.groovesheet.net/mcp`, connect your account. [Steps](docs/claude.md) |
 | Claude Code | The two commands below |
 | Codex | `codex mcp add groovesheet --url https://api.groovesheet.net/mcp`. [Steps](docs/codex.md) |
-| Gemini CLI | `gemini extensions install https://github.com/groovesheet/groovesheet-plugins` |
-| Cursor | [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=groovesheet&config=eyJ1cmwiOiJodHRwczovL2FwaS5ncm9vdmVzaGVldC5uZXQvbWNwIn0=), or use `.mcp.json` from this repo. [Steps](docs/cursor.md) |
-| VS Code | `.vscode/mcp.json`: `{"servers":{"groovesheet":{"type":"http","url":"https://api.groovesheet.net/mcp"}}}` |
+| Gemini CLI | The command below |
+| Cursor | The button above, or `.mcp.json` from this repo. [Steps](docs/cursor.md) |
+| VS Code | The button above, or `.vscode/mcp.json`: `{"servers":{"groovesheet":{"type":"http","url":"https://api.groovesheet.net/mcp"}}}` |
 | Cline and other MCP apps | Remote server URL `https://api.groovesheet.net/mcp`. [Steps](docs/other-clients.md) |
 
 Claude Code:
 
 ```
-/plugin marketplace add groovesheet/groovesheet-plugins
+/plugin marketplace add groovesheet/groovesheet-plugins#release
 /plugin install groovesheet@groovesheet
 ```
 
-You sign in with a free GrooveSheet account the first time. No API key and no local server. Only want to search the song library, without signing in? Use `https://api.groovesheet.net/mcp/public`.
+Gemini CLI:
+
+```
+gemini extensions install https://github.com/groovesheet/groovesheet-plugins --ref release
+```
+
+You sign in with a free GrooveSheet account the first time. No API key. Only want to search the song library, without signing in? Use `https://api.groovesheet.net/mcp/public`. The free tools below need neither.
 
 ## Try it
 
 - "Find drum sheet music for Dynamite by BTS."
-- "Which parts of Easy On Me by Adele have sheet music?"
 - "Turn this YouTube video into guitar TAB."
-- "Transcribe my voice memo's piano part and give me the MIDI."
-- "What are the chords of this song?"
-- "Split this song into vocals, drums, bass and the rest."
 - "Put this score in Bb for my singer and make it easier for a beginner."
+- "What key and tempo is this recording? Then show me how to play its chords on guitar."
 - "Write the melody out in jianpu."
 
-## What it does
+## Free tools (run locally, no account)
 
-| Job | How GrooveSheet does it |
+Seventeen tools run on your own computer. They never call GrooveSheet or any other server, and they need no account. Use them as a local MCP server, as a skill with a script, or as plain Python functions.
+
+| Tool | What it does |
 | --- | --- |
-| Find sheet music for a song | Searches the library, says which parts (drums, piano, guitar, bass) have a readable score, and links the song page, PDF and Guitar Pro file |
-| Audio or video to sheet music | MP3, WAV, voice memo, or a YouTube, Spotify, TikTok or bilibili link, written out as drum, piano, guitar (with TAB) or bass notation |
-| Chord chart | The chords of the whole song, read from the full mix |
-| Stems | Vocals, drums, bass, piano, guitar and the rest as separate audio |
-| Audio to MIDI and MusicXML | MIDI for any DAW, MusicXML for MuseScore, Sibelius, Dorico and Finale, Guitar Pro for Guitar Pro and TuxGuitar |
-| Transpose | Any key, by name or by semitones |
-| Make it easier | One note at a time for beginners, fewer notes per chord, notes kept inside a range |
-| Add chords | Chord symbols written over the score, plus a text chord chart |
-| Grade check | Measures a score against ABRSM-style grade profiles for 23 instruments and marks every bar that is too hard |
-| Student edition | Transposes, simplifies and keeps notes in range until the score passes the target grade |
-| Jianpu | The melody as numbered notation |
-| Practice | The song page plays every separated part at 0.5x to 2x with a moving playhead; the practice skill builds a plan for the hard bars |
+| `tune_frequency` | Nearest note for a frequency in Hz, with cents sharp or flat |
+| `note_frequency` | Frequency and MIDI number of a note such as A4 |
+| `instrument_tuning` | Open strings and frequencies for guitar (and alternate tunings), bass, ukulele, violin, viola, cello, mandolin |
+| `detect_pitch` | Pitch of one sustained note in a WAV file, like a tuner (estimate) |
+| `scale_notes` | Notes of 12 scales and modes, spelled with the right letters |
+| `chord_notes` | Notes in a chord symbol such as Bbmaj7 or G/B |
+| `interval_between` | Name the interval between two notes |
+| `find_chord` | Name the chord a set of notes makes, with inversions |
+| `analyze_progression` | Roman numerals for a chord progression, and whether each chord fits the key |
+| `transpose_chords` | Transpose a text chord chart (chords above lyrics, or inline [C]) and keep the layout |
+| `chord_shapes` | Guitar and ukulele fingerings for a chord, drawn as ASCII tab |
+| `bpm_to_ms` | Milliseconds and Hz for every note value at a tempo, plus dotted and triplet |
+| `tap_tempo` | Tempo from tap times |
+| `detect_bpm` | Estimate the tempo of a WAV file (estimate, lists half and double) |
+| `detect_key` | Estimate the key of a WAV file (estimate, lists runners-up) |
+| `make_click_track` | Write a metronome click track as a WAV file |
+| `midi_info` | Tempo, time signature, length and note range of each track in a MIDI file |
 
-Transposing, simplifying, grade checks, chords, jianpu and format conversion run in the chat through [`score_tools.py`](skills/groovesheet-score-editor/scripts/score_tools.py), in any app that can run code (Claude Code, Codex, Gemini CLI, Cursor, Cline, Claude with code execution).
+Score files (MusicXML, MIDI) are handled by the [score editor skill](skills/groovesheet-score-editor/SKILL.md): transpose, simplify, chords, jianpu, extract a part, convert, and the [grade check](skills/groovesheet-arrange-for-level/SKILL.md).
 
-## Tools
+Add the local server to your client:
+
+```
+claude mcp add groovesheet-tools -- uvx --from git+https://github.com/groovesheet/groovesheet-plugins@release groovesheet-tools
+```
+
+```json
+{
+  "mcpServers": {
+    "groovesheet-tools": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/groovesheet/groovesheet-plugins@release", "groovesheet-tools"]
+    }
+  }
+}
+```
+
+That JSON also works in `.cursor/mcp.json` and Claude Desktop. It needs [uv](https://docs.astral.sh/uv/). No uv? Use the skill: `python skills/groovesheet-free-tools/scripts/run_tool.py list`. The detectors read WAV files and give estimates, so check them by ear. How each tool is built, tested and rebuilt is in [AGENTS.md](AGENTS.md).
+
+## Hosted tools
 
 | Tool | Sign-in | What it does |
 | --- | --- | --- |
@@ -73,7 +114,7 @@ Transposing, simplifying, grade checks, chords, jianpu and format conversion run
 | `get_job` | yes | One transcription and its result links |
 | `get_account` | yes | Your plan and minutes left |
 
-Every tool is read-only except `create_upload_link`, which creates the link and nothing else.
+Every hosted tool is read-only except `create_upload_link`, which creates the link and nothing else.
 
 ## Skills
 
@@ -85,26 +126,35 @@ Every tool is read-only except `create_upload_link`, which creates the link and 
 | [groovesheet-score-editor](skills/groovesheet-score-editor/SKILL.md) | Transpose, simplify, chords, jianpu, extract a part, convert |
 | [groovesheet-arrange-for-level](skills/groovesheet-arrange-for-level/SKILL.md) | Grade check and student editions for piano, guitar, strings, winds, brass, voice, drums and Chinese instruments |
 | [groovesheet-practice](skills/groovesheet-practice/SKILL.md) | Learning a part, slowing it down, plans for students |
+| [groovesheet-free-tools](skills/groovesheet-free-tools/SKILL.md) | The 17 free local tools above |
 
 Install the skills on their own with `npx skills add groovesheet/groovesheet-plugins`.
 
 ## Pricing
 
-Searching the library, reading scores and playing the separated parts in the browser are free. Downloads (PDF, Guitar Pro, MusicXML, MIDI, stems) need a free account. Transcribing your own song starts with a free preview; the full song uses minutes from your plan, and only you can start it, on groovesheet.net. The assistant never spends minutes or buys anything. Nothing is sold inside ChatGPT or Claude. [Plans](https://www.groovesheet.net/pricing)
+Searching the library, reading scores, the free local tools and playing the separated parts in the browser are free. Downloads (PDF, Guitar Pro, MusicXML, MIDI, stems) need a free account. Transcribing your own song starts with a free preview; the full song uses minutes from your plan, and only you can start it, on groovesheet.net. The assistant never spends minutes or buys anything. Nothing is sold inside ChatGPT or Claude. [Plans](https://www.groovesheet.net/pricing)
 
 AI transcription can contain wrong notes or rhythms. Listen to the result and check it before you rely on it.
 
 ## Privacy
 
-The signed-in server can read your GrooveSheet plan and jobs and create upload links. Audio you upload is processed and stored by GrooveSheet. [Privacy policy](https://www.groovesheet.net/privacy-policy)
+The free local tools and the score editor run on your machine: nothing leaves it. The hosted server searches the song library; the signed-in server can also read your GrooveSheet plan and jobs and create upload links. Audio you upload is processed and stored by GrooveSheet. [Privacy policy](https://www.groovesheet.net/privacy-policy)
+
+## Versions and development
+
+`main` is where work happens. `release` always points at the latest tagged release, and the install commands above use it, so a half-finished change never reaches an install. Releases are tagged `vX.Y.Z` on [GitHub Releases](https://github.com/groovesheet/groovesheet-plugins/releases).
+
+Run the tests with `bash scripts/ci.sh`: it makes a throwaway virtual environment, installs the package with its test dependencies and runs every test. CI does the same on each push.
 
 ## Links
 
 - Website: https://www.groovesheet.net
 - MCP and API docs: https://www.groovesheet.net/developers/docs
+- Hosted MCP server only: [groovesheet-mcp](https://github.com/groovesheet/groovesheet-mcp)
 - SDK and CLI: [groovesheet-sdk](https://github.com/groovesheet/groovesheet-sdk) (`npm i @groovesheet/sdk`)
 - Official MCP Registry: `net.groovesheet/mcp`
 - For agents: [AGENTS.md](AGENTS.md), [llms-install.md](llms-install.md), https://www.groovesheet.net/llms.txt
+- Notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 - Support: support@groovesheet.net
 
-The plugin files are MIT licensed; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for adapted files. The license does not cover the hosted GrooveSheet service, its models or customer audio and scores.
+The plugin files and the free local tools are MIT licensed. The licence does not cover the hosted GrooveSheet service, its models or customer audio and scores.

@@ -54,7 +54,7 @@ def test_every_skill_has_frontmatter():
 
 def test_no_long_dashes():
     for path in list(ROOT.rglob("*.md")) + list(ROOT.rglob("*.json")) + list(ROOT.rglob("*.py")):
-        if ".git" in path.parts:
+        if {".git", ".venv", "node_modules"} & set(path.parts) or any(p.endswith(".egg-info") for p in path.parts):
             continue
         text = path.read_text(encoding="utf-8")
         assert not any(d in text for d in LONG_DASHES), path

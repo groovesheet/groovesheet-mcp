@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "groovesheet-tools"
+version = "2.2.0"
+description = "Free local music tools for AI agents over MCP: tuner, scales, chords, tempo, key and BPM estimates, click tracks, guitar chord shapes. No account, no network."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "GrooveSheet", email = "support@groovesheet.net" }]
+keywords = ["mcp", "music", "music-theory", "chords", "tuner", "metronome", "bpm", "midi"]
+dependencies = ["mcp>=1.2,<2", "numpy>=1.26", "mido>=1.3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://www.groovesheet.net/developers"
+Repository = "https://github.com/groovesheet/groovesheet-plugins"
+
+[project.scripts]
+groovesheet-tools = "groovesheet_tools.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/groovesheet_tools"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
