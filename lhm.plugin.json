@@ -9,11 +9,15 @@
   "resources": [],
   "tools": [
     {
-      "name": "search_songs",
-      "title": "Search GrooveSheet songs",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Search GrooveSheet songs"
+      },
       "description": "Search GrooveSheet's public library of AI-transcribed songs by title or artist.\n\nReturns up to 10 songs per page with id, title, artist, the separated\ninstruments, whether the song has sheet music / MIDI / stems, and the song\npage URL. Track-level flags only: call get_song for which specific parts are\nscored, since a song can have sheet music for one part and only MIDI for another.\n",
       "inputSchema": {
-        "type": "object",
         "properties": {
           "query": {
             "description": "Song title and/or artist, e.g. 'Easy On Me Adele'.",
@@ -65,27 +69,27 @@
         "required": [
           "query"
         ],
+        "type": "object",
         "title": "search_songsArguments"
       },
+      "name": "search_songs",
       "outputSchema": {
         "type": "object",
         "additionalProperties": true,
         "title": "search_songsDictOutput"
       },
-      "annotations": {
-        "title": "Search GrooveSheet songs",
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
+      "title": "Search GrooveSheet songs"
     },
     {
-      "name": "get_song",
-      "title": "Get GrooveSheet song details",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get GrooveSheet song details"
+      },
       "description": "Details for one GrooveSheet song: every part and what notation it has.\n\nEach part is `sheet_music` (readable score, PDF, Guitar Pro), `midi_only`\n(MIDI transcription, no score) or `audio_only` (isolated stem). Includes the\nsong page URL and, for each scored part, its sheet music page.\n",
       "inputSchema": {
-        "type": "object",
         "properties": {
           "track_id": {
             "description": "Track id (UUID) or slug from search_songs, e.g. 'easy-on-me-adele-0fff6be3'.",
@@ -96,27 +100,27 @@
         "required": [
           "track_id"
         ],
+        "type": "object",
         "title": "get_songArguments"
       },
+      "name": "get_song",
       "outputSchema": {
         "type": "object",
         "additionalProperties": true,
         "title": "get_songDictOutput"
       },
-      "annotations": {
-        "title": "Get GrooveSheet song details",
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
+      "title": "Get GrooveSheet song details"
     },
     {
-      "name": "get_download_links",
-      "title": "Get GrooveSheet download links",
-      "description": "Links for one part of a GrooveSheet library song, to hand to the user.\n\nAlways returns the song page. For a part with sheet music it adds the sheet\nmusic page and direct PDF and Guitar Pro links, which work without an\naccount. Stem audio, MIDI and MusicXML downloads need a free GrooveSheet\naccount on the song page; this tool does not return raw file URLs for them.\n",
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get GrooveSheet download links"
+      },
+      "description": "Links for one part of a GrooveSheet library song, to hand to the user.\n\nAlways returns the song page. For a part with sheet music it adds the sheet\nmusic page, where the score can be read online. Every file download (PDF,\nGuitar Pro, stem audio, MIDI, MusicXML) needs a free GrooveSheet account on\nthe song page; this tool never returns raw file URLs.\n",
       "inputSchema": {
-        "type": "object",
         "properties": {
           "track_id": {
             "description": "Track id (UUID) or slug from search_songs.",
@@ -133,20 +137,324 @@
           "track_id",
           "instrument"
         ],
+        "type": "object",
         "title": "get_download_linksArguments"
       },
+      "name": "get_download_links",
       "outputSchema": {
         "type": "object",
         "additionalProperties": true,
         "title": "get_download_linksDictOutput"
       },
+      "title": "Get GrooveSheet download links"
+    },
+    {
       "annotations": {
-        "title": "Get GrooveSheet download links",
-        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Edit a GrooveSheet score"
+      },
+      "description": "Edit a GrooveSheet score and get a link to the new version.\n\nTranspose to any key, make a beginner or intermediate edition, add chord\nsymbols or piano fingerings, write guitar or bass TAB, arrange the tune for\nanother instrument (violin, flute, clarinet, sax, cello and more, written in\nthe player's key), or keep one part. Works on a library song (track_id), the\nsigned-in user's own transcription (job_id) or an earlier edit (edit_id).\nEvery edit is a new version: give the user page_url, and undo_edit_id opens\nthe version before it.\n",
+      "inputSchema": {
+        "properties": {
+          "request": {
+            "description": "What to change, in plain words. Examples: 'put it in Bb', 'a tone lower', 'make it easier' (beginner edition), 'intermediate level', 'add chords', 'add fingerings', 'guitar tab', 'bass tab', 'arrange it for violin', 'just the left hand'. Several at once work: 'in G and easier'.",
+            "title": "Request",
+            "type": "string"
+          },
+          "track_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A library song: track id or slug from search_songs.",
+            "title": "Track Id"
+          },
+          "instrument": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Which part of the song: piano, guitar, bass or drums. Default: its main score.",
+            "title": "Instrument"
+          },
+          "job_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "One of the signed-in user's own transcriptions: a job_id from list_my_jobs.",
+            "title": "Job Id"
+          },
+          "edit_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "An edit_id returned by an earlier score tool, to keep editing that version.",
+            "title": "Edit Id"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object",
+        "title": "edit_scoreArguments"
+      },
+      "name": "edit_score",
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "title": "edit_scoreDictOutput"
+      },
+      "title": "Edit a GrooveSheet score"
+    },
+    {
+      "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
-        "openWorldHint": false
-      }
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Check a score's grade"
+      },
+      "description": "How hard a score is to play, on the 1 to 8 exam grade scale, and why.\n\nReturns the grade, a band (Beginner, Elementary, Intermediate, Advanced,\nExpert), the reasons (speed, chord size, hand stretch, range, rhythm, key),\nand a note when the score is an AI transcription that may read harder than\nthe song plays. edit_score with 'make it easier' makes a beginner edition.\n",
+      "inputSchema": {
+        "properties": {
+          "track_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A library song: track id or slug from search_songs.",
+            "title": "Track Id"
+          },
+          "instrument": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Which part of the song: piano, guitar, bass or drums. Default: its main score.",
+            "title": "Instrument"
+          },
+          "job_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "One of the signed-in user's own transcriptions: a job_id from list_my_jobs.",
+            "title": "Job Id"
+          },
+          "edit_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "An edit_id returned by an earlier score tool, to keep editing that version.",
+            "title": "Edit Id"
+          }
+        },
+        "type": "object",
+        "title": "check_gradeArguments"
+      },
+      "name": "check_grade",
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "title": "check_gradeDictOutput"
+      },
+      "title": "Check a score's grade"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get a score as jianpu"
+      },
+      "description": "The melody of a score in jianpu (Chinese numbered notation, 1=C style).\n\nReturns the key line (for example 1=G), the time signature and the melody as\ntext, four bars to a line, with a legend for the octave marks, underlines and\ndashes. page_url shows it properly drawn. For a piano score the melody is the\nright hand's top line.\n",
+      "inputSchema": {
+        "properties": {
+          "track_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A library song: track id or slug from search_songs.",
+            "title": "Track Id"
+          },
+          "instrument": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Which part of the song: piano, guitar, bass or drums. Default: its main score.",
+            "title": "Instrument"
+          },
+          "job_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "One of the signed-in user's own transcriptions: a job_id from list_my_jobs.",
+            "title": "Job Id"
+          },
+          "edit_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "An edit_id returned by an earlier score tool, to keep editing that version.",
+            "title": "Edit Id"
+          }
+        },
+        "type": "object",
+        "title": "get_jianpuArguments"
+      },
+      "name": "get_jianpu",
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "title": "get_jianpuDictOutput"
+      },
+      "title": "Get a score as jianpu"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Create a GrooveSheet practice link"
+      },
+      "description": "A practice page for a score that anyone can open without signing in.\n\nThe page plays the score with a playhead on each note as it sounds, lets\nthe player slow it down, loop a passage, play each hand alone, and shows an\non-screen keyboard with the keys and fingers of the note being played. Pass\nedit_id to practise an edited version (a new key, a beginner edition).\nGive the user practice_url.\n",
+      "inputSchema": {
+        "properties": {
+          "track_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A library song: track id or slug from search_songs.",
+            "title": "Track Id"
+          },
+          "instrument": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Which part of the song: piano, guitar, bass or drums. Default: its main score.",
+            "title": "Instrument"
+          },
+          "job_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "One of the signed-in user's own transcriptions: a job_id from list_my_jobs.",
+            "title": "Job Id"
+          },
+          "edit_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "An edit_id returned by an earlier score tool, to keep editing that version.",
+            "title": "Edit Id"
+          }
+        },
+        "type": "object",
+        "title": "create_practice_linkArguments"
+      },
+      "name": "create_practice_link",
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "title": "create_practice_linkDictOutput"
+      },
+      "title": "Create a GrooveSheet practice link"
     }
   ],
   "version": "2.2.0",

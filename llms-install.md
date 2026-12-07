@@ -15,7 +15,7 @@ Add this to the Cline MCP settings (`cline_mcp_settings.json`):
 }
 ```
 
-Tools: `search_songs`, `get_song`, `get_download_links` (all read-only).
+Tools: `search_songs`, `get_song`, `get_download_links` (read-only), and the score editor: `edit_score`, `check_grade`, `get_jianpu`, `create_practice_link` (each returns groovesheet.net links).
 
 Optional account endpoint with OAuth 2.1 (dynamic client registration): `https://api.groovesheet.net/mcp`.
 It adds `get_account`, `create_upload_link`, `get_upload_status`, `list_my_jobs` and `get_job`.
