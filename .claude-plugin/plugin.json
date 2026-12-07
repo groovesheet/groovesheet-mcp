@@ -1,6 +1,6 @@
 {
   "name": "groovesheet",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Sheet music, MIDI and isolated stems for songs from GrooveSheet's library of AI transcriptions. No sign-in.",
   "author": {
     "name": "Kelin Studio",

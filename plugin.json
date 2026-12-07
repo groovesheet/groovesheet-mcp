@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "groovesheet",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Sheet music, chord charts, MIDI and isolated stems for songs from GrooveSheet's library of AI transcriptions, plus transcription of the user's own recordings. Bundles the GrooveSheet MCP server (remote, no sign-in) and the groovesheet skill.",
   "author": {
     "name": "Kelin Studio Pte. Ltd.",
