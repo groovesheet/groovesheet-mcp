@@ -21,6 +21,7 @@ Needs music21 (pip install music21).
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import re
 import sys
@@ -132,10 +133,15 @@ def find_part(score: stream.Score, which: str | None) -> stream.Part:
 
 
 def analyzed_key(score: stream.Stream) -> key.Key:
+    """The written key signature wins; analysis only picks major or minor, or guesses when none is written."""
     try:
-        return score.analyze("key")
+        guess = score.analyze("key")
     except Exception:
-        return key.Key("C")
+        guess = key.Key("C")
+    ks = next(iter(score.recurse().getElementsByClass(key.KeySignature)), None)
+    if ks is None or ks.sharps == guess.sharps:
+        return guess
+    return ks.asKey("minor" if guess.mode == "minor" else "major")
 
 
 def parse_key_name(name: str) -> key.Key:
@@ -324,6 +330,8 @@ def best_chord(weights: list[float], bass_pc: int | None, prefer_flats: bool) ->
     best, best_score = None, float("-inf")
     for root in range(12):
         for quality, shape in CHORD_TEMPLATES.items():
+            if len(shape) == 4 and weights[(root + shape[3]) % 12] < 0.2 * max(weights):
+                continue
             members = {(root + i) % 12 for i in shape}
             inside = sum(weights[pc] for pc in members)
             outside = sum(weights[pc] for pc in range(12) if pc not in members)
@@ -344,7 +352,10 @@ def cmd_chords(args: argparse.Namespace) -> dict:
     pitched = pitched_parts(s)
     if not pitched:
         fail("The score has no pitched parts to read chords from.")
-    reduction = s.chordify()
+    clean = copy.deepcopy(s)
+    for g in [n for n in clean.recurse().notes if n.duration.isGrace]:
+        g.activeSite.remove(g)
+    reduction = clean.chordify()
     measures = list(reduction.getElementsByClass("Measure"))
     splits = 2 if args.per == "half" else 1
     chart: list[str] = []
