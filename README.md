@@ -53,10 +53,12 @@ You sign in with a free GrooveSheet account the first time. No API key and no lo
 | Transpose | Any key, by name or by semitones |
 | Make it easier | One note at a time for beginners, fewer notes per chord, notes kept inside a range |
 | Add chords | Chord symbols written over the score, plus a text chord chart |
+| Grade check | Measures a score against ABRSM-style grade profiles for 23 instruments and marks every bar that is too hard |
+| Student edition | Transposes, simplifies and keeps notes in range until the score passes the target grade |
 | Jianpu | The melody as numbered notation |
 | Practice | The song page plays every separated part at 0.5x to 2x with a moving playhead; the practice skill builds a plan for the hard bars |
 
-Transposing, simplifying, chords, jianpu and format conversion run in the chat through [`score_tools.py`](skills/groovesheet-score-editor/scripts/score_tools.py), in any app that can run code (Claude Code, Codex, Gemini CLI, Cursor, Cline, Claude with code execution).
+Transposing, simplifying, grade checks, chords, jianpu and format conversion run in the chat through [`score_tools.py`](skills/groovesheet-score-editor/scripts/score_tools.py), in any app that can run code (Claude Code, Codex, Gemini CLI, Cursor, Cline, Claude with code execution).
 
 ## Tools
 
@@ -81,6 +83,7 @@ Every tool is read-only except `create_upload_link`, which creates the link and 
 | [groovesheet-transcribe](skills/groovesheet-transcribe/SKILL.md) | Turning a recording or a video link into notation |
 | [groovesheet-stems-and-midi](skills/groovesheet-stems-and-midi/SKILL.md) | Vocal removal, backing tracks, audio to MIDI, MusicXML |
 | [groovesheet-score-editor](skills/groovesheet-score-editor/SKILL.md) | Transpose, simplify, chords, jianpu, extract a part, convert |
+| [groovesheet-arrange-for-level](skills/groovesheet-arrange-for-level/SKILL.md) | Grade check and student editions for piano, guitar, strings, winds, brass, voice, drums and Chinese instruments |
 | [groovesheet-practice](skills/groovesheet-practice/SKILL.md) | Learning a part, slowing it down, plans for students |
 
 Install the skills on their own with `npx skills add groovesheet/groovesheet-plugins`.
@@ -104,4 +107,4 @@ The signed-in server can read your GrooveSheet plan and jobs and create upload l
 - For agents: [AGENTS.md](AGENTS.md), [llms-install.md](llms-install.md), https://www.groovesheet.net/llms.txt
 - Support: support@groovesheet.net
 
-The plugin files are MIT licensed. The license does not cover the hosted GrooveSheet service, its models or customer audio and scores.
+The plugin files are MIT licensed; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for adapted files. The license does not cover the hosted GrooveSheet service, its models or customer audio and scores.

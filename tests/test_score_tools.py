@@ -69,7 +69,8 @@ def test_transpose_by_semitones(score_file):
     r = run("transpose", score_file, "--semitones", "2")
     assert r["to_key"] == "D major"
     out = converter.parse(r["output"])
-    assert out.parts[0].pitches[0].name == "D"
+    first = next(n for n in out.parts[0].recurse().notes if not n.duration.isGrace)
+    assert first.pitch.name == "D"
 
 
 def test_transpose_to_named_key_uses_flats(score_file):
