@@ -5,6 +5,21 @@ description: Edit a score in the chat. Use when someone wants sheet music transp
 
 # Edit a score
 
+## Hosted tools: a song from GrooveSheet, or the user's transcription
+
+When the score is a GrooveSheet song (`track_id`), one of the user's transcriptions (`job_id`) or an earlier edit (`edit_id`), use the hosted tools instead of downloading a file. They return groovesheet.net links the person can open.
+
+| They ask | Call |
+| --- | --- |
+| "Put it in D" / "a tone lower" / "easier for a beginner" / "add fingerings" / "guitar tab" | `edit_score` with `request` in plain words. Chain the next request on the returned `edit_id`. |
+| "What grade is this?" | `check_grade`. Say it is an estimate and name what keeps it from the grade below. |
+| "Write it in jianpu" | `get_jianpu` |
+| "Give me a link to practise with" | `create_practice_link`: speed control, loop a passage, separate hands, keyboard with fingers, no sign-in. |
+
+Always give the person the link the tool returns, and say what changed in plain words.
+
+## Local script: a file the person attached
+
 `scripts/score_tools.py` changes a score file and writes a new file next to it. The original is never changed. It needs Python 3.9+ and the music21 library (`pip install music21`). It runs wherever the assistant can run code: Claude Code, Codex, Gemini CLI, Cursor, Cline, or Claude with code execution.
 
 Get the file first: the person attaches it, or downloads MusicXML or MIDI from the GrooveSheet song page (skill `groovesheet-find-sheet-music`).

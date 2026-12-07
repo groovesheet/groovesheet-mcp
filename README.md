@@ -113,8 +113,12 @@ That JSON also works in `.cursor/mcp.json` and Claude Desktop. It needs [uv](htt
 | `list_my_jobs` | yes | Your recent transcriptions |
 | `get_job` | yes | One transcription and its result links |
 | `get_account` | yes | Your plan and minutes left |
+| `edit_score` | no | Change a score in plain words: transpose, simplify (beginner, intermediate, keep a range), chord symbols, piano fingerings, jianpu, guitar TAB, arrange for another instrument, extract a part. Every edit is a new version with undo, returned as a groovesheet.net link |
+| `check_grade` | no | Syllabus grade of a score, with the exact things that keep it from the grade below |
+| `get_jianpu` | no | A score in jianpu (numbered notation) |
+| `create_practice_link` | no | A shareable practice page, no sign-in: speed control, loop a passage, separate hands, on-screen keyboard with fingers |
 
-Every hosted tool is read-only except `create_upload_link`, which creates the link and nothing else.
+The four score editor tools take a song (`track_id`), a transcription (`job_id`) or an earlier edit (`edit_id`). Every hosted tool is read-only except `create_upload_link`, which creates the link, and `edit_score` and `create_practice_link`, which store the edited score as a new version and nothing else.
 
 ## Skills
 
@@ -123,7 +127,7 @@ Every hosted tool is read-only except `create_upload_link`, which creates the li
 | [groovesheet-find-sheet-music](skills/groovesheet-find-sheet-music/SKILL.md) | Sheet music, TAB, chords, MIDI or stems for a named song |
 | [groovesheet-transcribe](skills/groovesheet-transcribe/SKILL.md) | Turning a recording or a video link into notation |
 | [groovesheet-stems-and-midi](skills/groovesheet-stems-and-midi/SKILL.md) | Vocal removal, backing tracks, audio to MIDI, MusicXML |
-| [groovesheet-score-editor](skills/groovesheet-score-editor/SKILL.md) | Transpose, simplify, chords, jianpu, extract a part, convert |
+| [groovesheet-score-editor](skills/groovesheet-score-editor/SKILL.md) | Transpose, simplify, chords, fingerings, jianpu, TAB, extract a part, convert (hosted tools or local script) |
 | [groovesheet-arrange-for-level](skills/groovesheet-arrange-for-level/SKILL.md) | Grade check and student editions for piano, guitar, strings, winds, brass, voice, drums and Chinese instruments |
 | [groovesheet-practice](skills/groovesheet-practice/SKILL.md) | Learning a part, slowing it down, plans for students |
 | [groovesheet-free-tools](skills/groovesheet-free-tools/SKILL.md) | The 17 free local tools above |

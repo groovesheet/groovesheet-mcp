@@ -23,3 +23,5 @@ Rules:
 - Vocals, strings, brass and woodwind are separated as audio stems. Do not promise notation for them.
 - If the song is not in the library, offer to transcribe it (skill `groovesheet-transcribe`).
 - If the person wants the score in another key, easier, or with chords, finish here first, then use skill `groovesheet-score-editor`.
+
+If they then want it in another key, easier, in jianpu, with fingerings, or want its grade, use `edit_score`, `check_grade` or `get_jianpu` on the same song (skill `groovesheet-score-editor`).

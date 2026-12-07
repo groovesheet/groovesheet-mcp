@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "groovesheet",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "GrooveSheet, the AI sheet music assistant: find sheet music for a song, transcribe any recording to drum, piano, guitar or bass notation, chord charts, stems and MIDI, then transpose, simplify or add chords",
   "author": {
     "name": "GrooveSheet",

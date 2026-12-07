@@ -5,6 +5,8 @@ description: Check what grade a score is and make it playable at a student's lev
 
 # Arrange for a level
 
+For a song or transcription that is on GrooveSheet, the hosted `check_grade` tool gives the same grade check from the song id, and `edit_score` makes the easier version ("make it easier for a beginner"), with no download. Use the scripts below for a score file the person attached, or for instruments the hosted tools do not cover.
+
 Two scripts work together:
 
 - `scripts/check_level.py` measures a MusicXML score against an instrument's grade profile (key, meter, rhythm, range, chord size, stretches, leaps, tempo, length) and says what is over the level, bar by bar. Standard library only.
