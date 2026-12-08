@@ -199,7 +199,11 @@ The plugin files and the free local tools are MIT licensed. The licence does not
   <a href="https://github.com/Kelin-Studio/kelin-mcp">Kelin Studio</a> &nbsp;&middot;&nbsp;
   <a href="https://github.com/Kelin-Studio/makanbox-mcp">Makan Box</a> &nbsp;&middot;&nbsp;
   <a href="https://github.com/Kelin-Studio/nus-mcp">NUS Maps</a> &nbsp;&middot;&nbsp;
-  <a href="https://github.com/Kelin-Studio/redtik-mcp">RedTik</a>
+  <a href="https://github.com/Kelin-Studio/redtik-mcp">RedTik</a> &nbsp;&middot;&nbsp;
+  <a href="https://github.com/Kelin-Studio/onehub-mcp">Onehub</a> &nbsp;&middot;&nbsp;
+  <a href="https://github.com/Kelin-Studio/eacpainting-mcp">EAC Painting</a> &nbsp;&middot;&nbsp;
+  <a href="https://github.com/Kelin-Studio/yuhome-mcp">YU HOME</a> &nbsp;&middot;&nbsp;
+  <a href="https://github.com/Kelin-Studio/viza-mcp">VIZA</a>
 </p>
 
 <p align="center">
