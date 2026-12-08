@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://www.groovesheet.net"><img src="assets/banner.png" alt="GrooveSheet, official MCP server" width="100%"></a>
+  <a href="https://www.groovesheet.net"><img src="assets/banner.png" alt="GrooveSheet agent plugins" width="100%"></a>
 </p>
 
 <h3 align="center">Your AI sheet music assistant</h3>
