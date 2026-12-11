@@ -1,6 +1,6 @@
 {
   "name": "groovesheet",
-  "description": "GrooveSheet sheet music for Claude Code",
+  "description": "GrooveSheet, the AI sheet music assistant",
   "owner": {
     "name": "GrooveSheet",
     "email": "support@groovesheet.net",
@@ -10,7 +10,7 @@
     {
       "name": "groovesheet",
       "source": "./",
-      "description": "Sheet music, MIDI and isolated stems for songs from GrooveSheet's library of AI transcriptions. No sign-in."
+      "description": "GrooveSheet, the AI sheet music assistant: find sheet music for a song, transcribe any recording to drum, piano, guitar, bass or melody notation, read printed sheet music from a PDF or photo, import MIDI and MusicXML, then transpose, simplify or add chords"
     }
   ]
 }

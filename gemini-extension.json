@@ -1,11 +1,14 @@
 {
   "name": "groovesheet",
-  "version": "1.4.0",
-  "description": "Sheet music, MIDI and isolated stems for songs: search GrooveSheet's library of AI transcriptions and get the score, PDF and Guitar Pro file. No sign-in.",
+  "version": "2.5.0",
+  "description": "GrooveSheet, the AI sheet music assistant: find sheet music for a song, transcribe any recording to drum, piano, guitar, bass or melody notation, read printed sheet music from a PDF or photo, import MIDI and MusicXML, then transpose, simplify or add chords",
+  "contextFileName": "GEMINI.md",
   "mcpServers": {
     "groovesheet": {
-      "httpUrl": "https://api.groovesheet.net/mcp/public"
+      "httpUrl": "https://api.groovesheet.net/mcp",
+      "oauth": {
+        "enabled": true
+      }
     }
-  },
-  "contextFileName": "skills/groovesheet/SKILL.md"
+  }
 }

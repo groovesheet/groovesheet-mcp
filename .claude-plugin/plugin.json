@@ -1,14 +1,14 @@
 {
   "name": "groovesheet",
-  "version": "1.2.0",
-  "description": "Sheet music, MIDI and isolated stems for songs from GrooveSheet's library of AI transcriptions. No sign-in.",
+  "version": "2.5.0",
+  "description": "GrooveSheet, the AI sheet music assistant: find sheet music for a song, transcribe any recording to drum, piano, guitar, bass or melody notation, read printed sheet music from a PDF or photo, import MIDI and MusicXML, then transpose, simplify or add chords",
   "author": {
-    "name": "Kelin Studio",
-    "email": "groovesheet@gmail.com",
+    "name": "GrooveSheet",
+    "email": "support@groovesheet.net",
     "url": "https://www.groovesheet.net"
   },
   "homepage": "https://www.groovesheet.net/developers",
-  "repository": "https://github.com/groovesheet/groovesheet-mcp",
+  "repository": "https://github.com/groovesheet/groovesheet-plugins",
   "license": "MIT",
-  "keywords": ["sheet music", "drums", "piano", "midi", "stems", "music"]
+  "keywords": ["sheet music", "music transcription", "drums", "piano", "guitar tab", "bass", "chords", "midi", "stems", "musicxml", "transpose", "score editor"]
 }
