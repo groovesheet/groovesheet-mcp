@@ -7,7 +7,15 @@
       "description": "Sheet music, chord charts, MIDI and stems for any song, from GrooveSheet's AI transcription library, over MCP or the REST API, SDK and CLI.",
       "skills": [
         "groovesheet",
-        "groovesheet-api"
+        "groovesheet-api",
+        "groovesheet-arrange-for-level",
+        "groovesheet-find-sheet-music",
+        "groovesheet-free-tools",
+        "groovesheet-practice",
+        "groovesheet-score-editor",
+        "groovesheet-score-review",
+        "groovesheet-stems-and-midi",
+        "groovesheet-transcribe"
       ]
     }
   ]

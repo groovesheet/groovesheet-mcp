@@ -1,23 +1,37 @@
-# GrooveSheet MCP: install for Cline and other agents
+# Installing GrooveSheet (for AI agents)
 
-GrooveSheet is a remote MCP server. There is nothing to clone, build or install, and no API key.
+GrooveSheet is a hosted MCP server. There is nothing to build or run locally for the hosted tools.
 
-Add this to the Cline MCP settings (`cline_mcp_settings.json`):
+1. Add this server to the client's MCP settings:
 
-```json
-{
-  "mcpServers": {
-    "groovesheet": {
-      "url": "https://api.groovesheet.net/mcp/public",
-      "type": "streamableHttp"
-    }
-  }
-}
-```
+   ```json
+   {
+     "mcpServers": {
+       "groovesheet": {
+         "type": "streamable-http",
+         "url": "https://api.groovesheet.net/mcp"
+       }
+     }
+   }
+   ```
 
-Tools: `search_songs`, `get_song`, `get_download_links` (read-only), and the score editor: `edit_score`, `check_grade`, `get_jianpu`, `create_practice_link` (each returns groovesheet.net links).
+   The client opens a browser to sign in to GrooveSheet (OAuth 2.1, free account). To skip sign-in and only search the song library, use `https://api.groovesheet.net/mcp/public` instead.
 
-Optional account endpoint with OAuth 2.1 (dynamic client registration): `https://api.groovesheet.net/mcp`.
-It adds `get_account`, `create_upload_link`, `get_upload_status`, `list_my_jobs` and `get_job`.
+2. Optional, free local tools (no account, no network): add this second server. It needs uv.
 
-Check it works: ask "Find drum sheet music for Dynamite by BTS."
+   ```json
+   {
+     "mcpServers": {
+       "groovesheet-tools": {
+         "command": "uvx",
+         "args": ["--from", "git+https://github.com/groovesheet/groovesheet-plugins@release", "groovesheet-tools"]
+       }
+     }
+   }
+   ```
+
+3. Optional, for score editing: install the music21 Python library, then copy `skills/` from this repository into the client's skills folder.
+
+4. Check it works by asking: "Find drum sheet music for Dynamite by BTS."
+
+No API key is needed. Support: support@groovesheet.net
