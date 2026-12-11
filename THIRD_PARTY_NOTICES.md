@@ -1,6 +1,6 @@
 # Third-party notices
 
-`skills/groovesheet-arrange-for-level/references/` and `skills/groovesheet-arrange-for-level/scripts/check_level.py` are adapted from [scorestarling-plugins](https://github.com/HaiyiMei/scorestarling-plugins), used under the MIT License below. Changes: renamed, reformatted, dashes replaced.
+`skills/groovesheet-arrange-for-level/references/`, `skills/groovesheet-arrange-for-level/scripts/check_level.py`, `skills/groovesheet-score-review/scripts/audit_musicxml.py`, `skills/groovesheet-score-review/scripts/probe_passage.py` and `skills/groovesheet-score-editor/references/abc.md` are adapted from [scorestarling-plugins](https://github.com/HaiyiMei/scorestarling-plugins), used under the MIT License below. Changes: renamed, reformatted, dashes replaced.
 
 ```
 MIT License

@@ -102,7 +102,7 @@ Seventeen tools run on your own computer. They never call GrooveSheet or any oth
 | `make_click_track` | Write a metronome click track as a WAV file |
 | `midi_info` | Tempo, time signature, length and note range of each track in a MIDI file |
 
-Score files (MusicXML, MIDI) are handled by the [score editor skill](skills/groovesheet-score-editor/SKILL.md): transpose, simplify, chords, jianpu, extract a part, convert, and the [grade check](skills/groovesheet-arrange-for-level/SKILL.md).
+Score files (MusicXML, MIDI) are handled by the [score editor skill](skills/groovesheet-score-editor/SKILL.md): transpose, simplify, chords, jianpu, extract a part, convert, the [score review](skills/groovesheet-score-review/SKILL.md) that proves what an edit changed, and the [grade check](skills/groovesheet-arrange-for-level/SKILL.md).
 
 Add the local server to your client:
 
@@ -151,6 +151,7 @@ The four score editor tools take a song (`track_id`), a transcription (`job_id`)
 | [groovesheet-stems-and-midi](skills/groovesheet-stems-and-midi/SKILL.md) | Vocal removal, backing tracks, audio to MIDI, MusicXML |
 | [groovesheet-score-editor](skills/groovesheet-score-editor/SKILL.md) | Transpose, simplify, chords, fingerings, jianpu, TAB, extract a part, convert (hosted tools or local script) |
 | [groovesheet-arrange-for-level](skills/groovesheet-arrange-for-level/SKILL.md) | Grade check and student editions for piano, guitar, strings, winds, brass, voice, drums and Chinese instruments |
+| [groovesheet-score-review](skills/groovesheet-score-review/SKILL.md) | What an edit changed bar by bar, MusicXML engraving checks, a few seconds of audio checked against the notes |
 | [groovesheet-practice](skills/groovesheet-practice/SKILL.md) | Learning a part, slowing it down, plans for students |
 | [groovesheet-free-tools](skills/groovesheet-free-tools/SKILL.md) | The 17 free local tools above |
 

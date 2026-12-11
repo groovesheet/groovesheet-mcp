@@ -34,6 +34,7 @@ Get the file first: the person attaches it, or downloads MusicXML or MIDI from t
 | "Add chords" / "What are the chords?" | `chords song.musicxml` (add `--per half` for two chords a bar) |
 | "Write it in jianpu / numbered notation" | `jianpu song.musicxml --part 1` |
 | "Just the bass part" | `extract song.musicxml --part bass` |
+| "Write this tune out" (music typed in the chat) | Write ABC following [references/abc.md](references/abc.md), save it as `tune.abc`, then `convert tune.abc --to musicxml` |
 | "Give me MIDI" / "MusicXML for MuseScore" | `convert song.mid --to musicxml` or `convert song.musicxml --to midi` |
 
 Every command prints JSON. Report what changed in plain words, give the path of the new file, and show `chart` or `jianpu` text as it is.

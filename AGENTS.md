@@ -7,6 +7,7 @@ This repository packages GrooveSheet, the AI sheet music assistant, for AI apps 
 - Local MCP server (no account, no network): `groovesheet-tools`, see "Free local tools" below
 - Skills: `skills/*/SKILL.md`. Load the one that matches the request.
 - Score editing runs locally: `skills/groovesheet-score-editor/scripts/score_tools.py` (needs the music21 Python library).
+- Score checks run locally: `skills/groovesheet-score-review/scripts/` (`compare_scores.py` with music21, `audit_musicxml.py` with the standard library, `probe_passage.py` with librosa). All read-only; tests in `tests/test_score_review.py`.
 
 Ground rules for any agent using GrooveSheet:
 

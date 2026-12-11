@@ -1,6 +1,6 @@
 {
   "name": "groovesheet",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "description": "GrooveSheet, the AI sheet music assistant: find sheet music for a song, transcribe any recording to drum, piano, guitar, bass or melody notation, read printed sheet music from a PDF or photo, import MIDI and MusicXML, then transpose, simplify or add chords",
   "author": {
     "name": "GrooveSheet",
